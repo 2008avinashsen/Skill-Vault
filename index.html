@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCHIVE // Free Skill Vault</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #0f0f0f;
+      --line: #222222;
+      --text: #ededed;
+      --muted: #787878;
+      --red: #e11d24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Subtle tactile film grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 99;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Top Bar */
+    nav {
+      border-bottom: 1px solid var(--line);
+      padding: 1.25rem 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-mark {
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      display: inline-block;
+    }
+
+    .nav-link {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--red);
+      padding-bottom: 2px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover { color: var(--red); }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      max-width: 820px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 520px;
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+
+    .search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.9rem;
+      padding: 0.6rem 0;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input::placeholder { color: #4d4d4d; }
+    .search-input:focus { border-bottom-color: var(--red); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--red);
+      color: #ffffff;
+      border-color: var(--red);
+    }
+
+    /* Editorial Index List */
+    .list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 1.5rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+      transition: background 0.15s ease, padding 0.15s ease;
+    }
+
+    .row:hover {
+      background: var(--surface);
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .row {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+      .row:hover { padding-left: 0; padding-right: 0; background: transparent; }
+    }
+
+    .row-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .row-cat {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+      display: inline-block;
+    }
+
+    .row-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .row-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 560px;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      padding: 0.7rem 1.1rem;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--text);
+    }
+
+    .empty {
+      padding: 4rem 0;
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    footer {
+      padding: 2.5rem 0 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <div class="logo"><span class="logo-mark"></span> YOUR CHANNEL</div>
+      <a href="https://youtube.com" target="_blank" rel="noopener" class="nav-link">YouTube Channel ↗</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-label">INDEX // FREE RESOURCES</div>
+      <h1>SKILLS &amp; PROJECT ARCHIVE.</h1>
+      <p>Every downloadable ZIP, template, and workflow featured on my YouTube channel. Organized and free to use.</p>
+    </section>
+
+    <section class="controls">
+      <input type="text" id="search" class="search-input" placeholder="SEARCH ARCHIVE..." />
+      <div class="filters" id="filters"></div>
+    </section>
+
+    <section class="list" id="list"></section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 YOUR CHANNEL</span>
+    <span id="count">00 ITEMS</span>
+  </footer>
+
+  <script src="skills.js"></script>
+  <script>
+    const skills = window.SKILLS || [];
+    const list = document.getElementById("list");
+    const searchInput = document.getElementById("search");
+    const filtersContainer = document.getElementById("filters");
+    const countEl = document.getElementById("count");
+
+    let activeCategory = "All";
+
+    const categories = ["All", ...new Set(skills.map(s => s.category))];
+    categories.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.className = "filter-btn" + (cat === "All" ? " active" : "");
+      btn.textContent = cat;
+      btn.onclick = () => {
+        activeCategory = cat;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      };
+      filtersContainer.appendChild(btn);
+    });
+
+    function render() {
+      const query = searchInput.value.toLowerCase();
+      const filtered = skills.filter(item => {
+        const matchesCat = activeCategory === "All" || item.category === activeCategory;
+        const matchesSearch =
+          item.title.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      countEl.textContent = `${String(filtered.length).padStart(2, '0')} ITEMS`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty">NO MATCHING RESOURCES FOUND.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((item, i) => `
+        <article class="row">
+          <div class="row-num">${String(i + 1).padStart(2, '0')}</div>
+          <div>
+            <span class="row-cat">${item.category}</span>
+            <h2 class="row-title">${item.title}</h2>
+            <p class="row-desc">${item.description}</p>
+          </div>
+          <div class="row-actions">
+            <a href="${item.zipUrl}" class="btn btn-primary" target="_blank" rel="noopener">Download ZIP ↓</a>
