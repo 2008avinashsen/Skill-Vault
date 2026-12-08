@@ -5,414 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AVINASHX // Skill Vault</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%23e11d24'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root {
-      --bg: #070707;
-      --surface: #0e0e0e;
-      --surface-2: #141414;
-      --line: #202020;
-      --text: #ededed;
-      --muted: #808080;
-      --red: #e11d24;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, sans-serif;
-      line-height: 1.5;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    /* Navigation */
-    nav {
-      border-bottom: 1px solid var(--line);
-      padding: 1.2rem 0;
-      position: sticky;
-      top: 0;
-      background: rgba(7, 7, 7, 0.92);
-      backdrop-filter: blur(8px);
-      z-index: 50;
-    }
-
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .logo-mark {
-      width: 9px;
-      height: 9px;
-      background: var(--red);
-      display: inline-block;
-    }
-
-    .nav-link {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--text);
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      border-bottom: 1px solid var(--red);
-      padding-bottom: 2px;
-      transition: color 0.15s ease;
-    }
-
-    .nav-link:hover { color: var(--red); }
-
-    /* Hero */
-    .hero {
-      padding: 3.5rem 0 2.5rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--red);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin-bottom: 0.85rem;
-    }
-
-    .hero h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.1rem, 5.5vw, 4rem);
-      font-weight: 800;
-      line-height: 0.98;
-      letter-spacing: -0.04em;
-      text-transform: uppercase;
-      max-width: 800px;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 520px;
-    }
-
-    /* Latest Drop Spotlight */
-    .spotlight {
-      margin-top: 2.25rem;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      overflow: hidden;
-    }
-
-    @media (max-width: 820px) {
-      .spotlight { grid-template-columns: 1fr; }
-    }
-
-    .spotlight-media {
-      background: var(--surface-2);
-      aspect-ratio: 16 / 9;
-      position: relative;
-      border-right: 1px solid var(--line);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    @media (max-width: 820px) {
-      .spotlight-media { border-right: none; border-bottom: 1px solid var(--line); }
-    }
-
-    .spotlight-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .thumb-fallback {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 1.25rem;
-      background: linear-gradient(135deg, #111 0%, #090909 100%);
-      font-family: 'IBM Plex Mono', monospace;
-    }
-
-    .thumb-fallback span {
-      font-size: 0.7rem;
-      color: var(--red);
-      letter-spacing: 0.12em;
-    }
-
-    .thumb-fallback strong {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.4rem;
-      color: #2a2a2a;
-      text-transform: uppercase;
-      letter-spacing: -0.03em;
-    }
-
-    .spotlight-body {
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-
-    .badge-row {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .badge-latest {
-      background: var(--red);
-      color: #fff;
-      padding: 0.2rem 0.5rem;
-      font-weight: 500;
-    }
-
-    .badge-meta {
-      color: var(--muted);
-    }
-
-    .spotlight-body h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0.65rem 0 0.5rem;
-    }
-
-    .spotlight-body p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* Controls */
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 1rem;
-      padding: 2rem 0 1.25rem;
-      border-bottom: 1px solid var(--line);
-      align-items: center;
-    }
-
-    @media (max-width: 720px) {
-      .controls { grid-template-columns: 1fr; }
-    }
-
-    .search-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--line);
-      color: var(--text);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.88rem;
-      padding: 0.6rem 0;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .search-input::placeholder { color: #4d4d4d; }
-    .search-input:focus { border-bottom-color: var(--red); }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .filter-btn {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      padding: 0.45rem 0.8rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .filter-btn:hover { color: var(--text); border-color: var(--text); }
-    .filter-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
-
-    /* Archive List */
-    .list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 150px 1fr auto;
-      gap: 1.5rem;
-      padding: 1.5rem 0;
-      border-bottom: 1px solid var(--line);
-      align-items: center;
-      transition: background 0.15s ease, padding 0.15s ease;
-    }
-
-    .row:hover {
-      background: var(--surface);
-      padding-left: 1rem;
-      padding-right: 1rem;
-    }
-
-    @media (max-width: 780px) {
-      .row { grid-template-columns: 1fr; gap: 1rem; }
-      .row:hover { padding-left: 0; padding-right: 0; background: transparent; }
-    }
-
-    .row-thumb {
-      width: 150px;
-      aspect-ratio: 16 / 9;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      overflow: hidden;
-    }
-
-    @media (max-width: 780px) {
-      .row-thumb { width: 100%; max-width: 280px; }
-    }
-
-    .row-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .row-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.7rem;
-      margin-bottom: 0.35rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .row-cat { color: var(--red); }
-    .row-spec { color: var(--muted); }
-
-    .row-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.3rem;
-    }
-
-    .row-desc {
-      color: var(--muted);
-      font-size: 0.88rem;
-      max-width: 540px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      text-decoration: none;
-      padding: 0.7rem 1.05rem;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-      display: inline-block;
-    }
-
-    .btn-primary {
-      background: var(--text);
-      color: var(--bg);
-      font-weight: 500;
-    }
-
-    .btn-primary:hover {
-      background: var(--red);
-      color: #ffffff;
-    }
-
-    .btn-ghost {
-      border: 1px solid var(--line);
-      color: var(--text);
-    }
-
-    .btn-ghost:hover { border-color: var(--text); }
-
-    .empty {
-      padding: 4rem 0;
-      font-family: 'IBM Plex Mono', monospace;
-      color: var(--muted);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-    }
-
-    footer {
-      padding: 2.5rem 0 3.5rem;
-      display: flex;
-      justify-content: space-between;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
+    :root { --bg:#070707; --s:#0e0e0e; --s2:#141414; --line:#202020; --text:#ededed; --muted:#808080; --red:#e11d24; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.5; min-height:100vh; }
+    .wrap { max-width:1100px; margin:0 auto; padding:0 1.25rem; }
+    nav { border-bottom:1px solid var(--line); padding:1.1rem 0; position:sticky; top:0; background:rgba(7,7,7,0.95); z-index:50; }
+    .nav-in { display:flex; justify-content:space-between; align-items:center; }
+    .logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem; text-transform:uppercase; display:flex; align-items:center; gap:.5rem; color:var(--text); text-decoration:none; }
+    .dot { width:9px; height:9px; background:var(--red); display:inline-block; }
+    .nav-btn { font-family:'IBM Plex Mono',monospace; font-size:.74rem; color:var(--text); text-decoration:none; text-transform:uppercase; border-bottom:1px solid var(--red); padding-bottom:2px; }
+    .hero { padding:3rem 0 2.2rem; border-bottom:1px solid var(--line); }
+    .label { font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--red); text-transform:uppercase; letter-spacing:.12em; margin-bottom:.75rem; }
+    .hero h1 { font-family:'Syne',sans-serif; font-size:clamp(2rem,5.5vw,3.8rem); font-weight:800; line-height:.98; letter-spacing:-.04em; text-transform:uppercase; margin-bottom:.85rem; }
+    .hero p { color:var(--muted); font-size:.96rem; max-width:520px; }
+    .spot { margin-top:2rem; border:1px solid var(--line); background:var(--s); display:grid; grid-template-columns:1.1fr 1fr; }
+    .spot-media { background:var(--s2); aspect-ratio:16/9; border-right:1px solid var(--line); overflow:hidden; }
+    .spot-media img, .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .fallback { width:100%; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:1rem; background:linear-gradient(135deg,#121212,#090909); font-family:'IBM Plex Mono',monospace; }
+    .fallback span { font-size:.68rem; color:var(--red); }
+    .fallback strong { font-family:'Syne',sans-serif; font-size:1.25rem; color:#2b2b2b; }
+    .spot-body { padding:1.75rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.25rem; }
+    .meta { display:flex; gap:.65rem; flex-wrap:wrap; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:.7rem; text-transform:uppercase; }
+    .badge { background:var(--red); color:#fff; padding:.2rem .5rem; }
+    .cat { color:var(--red); }
+    .muted { color:var(--muted); }
+    .spot-body h2 { font-family:'Syne',sans-serif; font-size:1.55rem; margin:.5rem 0 .4rem; }
+    .spot-body p { color:var(--muted); font-size:.9rem; }
+    .controls { display:grid; grid-template-columns:1fr auto; gap:1rem; padding:1.75rem 0 1.2rem; border-bottom:1px solid var(--line); align-items:center; }
+    .search { width:100%; background:transparent; border:none; border-bottom:1px solid var(--line); color:var(--text); font-family:'IBM Plex Mono',monospace; font-size:.88rem; padding:.55rem 0; outline:none; }
+    .search:focus { border-bottom-color:var(--red); }
+    .filters { display:flex; flex-wrap:wrap; gap:.4rem; }
+    .fbtn { font-family:'IBM Plex Mono',monospace; font-size:.72rem; text-transform:uppercase; background:transparent; color:var(--muted); border:1px solid var(--line); padding:.42rem .75rem; cursor:pointer; }
+    .fbtn.active { background:var(--red); color:#fff; border-color:var(--red); }
+    .row { display:grid; grid-template-columns:150px 1fr auto; gap:1.4rem; padding:1.4rem 0; border-bottom:1px solid var(--line); align-items:center; }
+    .thumb { width:150px; aspect-ratio:16/9; border:1px solid var(--line); background:var(--s2); overflow:hidden; }
+    .rtitle { font-family:'Syne',sans-serif; font-size:1.2rem; margin:.25rem 0; }
+    .rdesc { color:var(--muted); font-size:.88rem; max-width:520px; }
+    .acts { display:flex; gap:.5rem; flex-wrap:wrap; }
+    .btn { font-family:'IBM Plex Mono',monospace; font-size:.74rem; text-transform:uppercase; text-decoration:none; padding:.68rem 1rem; white-space:nowrap; }
+    .btn-p { background:var(--text); color:var(--bg); font-weight:500; }
+    .btn-p:hover { background:var(--red); color:#fff; }
+    .btn-g { border:1px solid var(--line); color:var(--text); }
+    .btn-g:hover { border-color:var(--text); }
+    .empty { padding:3.5rem 0; font-family:'IBM Plex Mono',monospace; color:var(--muted); font-size:.85rem; }
+    footer { padding:2.2rem 0 3rem; display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:.74rem; color:var(--muted); text-transform:uppercase; }
+    @media (max-width:780px) { .spot,.controls,.row { grid-template-columns:1fr; } .spot-media { border-right:none; border-bottom:1px solid var(--line); } .thumb { width:100%; max-width:280px; } }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="wrap nav-inner">
-      <a href="#" class="logo"><span class="logo-mark"></span> AVINASHX</a>
-      <a href="https://youtube.com" target="_blank" rel="noopener" class="nav-link">YouTube Channel ↗</a>
-    </div>
-  </nav>
-
+  <nav><div class="wrap nav-in"><a href="#" class="logo"><span class="dot"></span> AVINASHX</a><a href="https://youtube.com" target="_blank" rel="noopener" class="nav-btn">YouTube Channel ↗</a></div></nav>
   <main class="wrap">
     <section class="hero">
-      <div class="hero-label">AVINASHX // FREE RESOURCE VAULT</div>
+      <div class="label">AVINASHX // FREE RESOURCE VAULT</div>
       <h1>SKILLS &amp; PROJECT ARCHIVE.</h1>
+      <p>Every downloadable ZIP, template, and workflow featured on my YouTube channel. Organized and free to use.</p>
+    </section>
+    <section id="spot"></section>
+    <section class="controls">
+      <input type="text" id="search" class="search" placeholder="SEARCH ARCHIVE..." />
+      <div class="filters" id="filters"></div>
+    </section>
+    <section id="list"></section>
+  </main>
+  <footer class="wrap"><span>© 2026 AVINASHX</span><span id="count">00 ITEMS</span></footer>
+  <script src="skills.js"></script>
+  <script>
+    const skills = window.SKILLS || [];
+    const list = document.getElementById("list"), spot = document.getElementById("spot"), search = document.getElementById("search"), filters = document.getElementById("filters"), count = document.getElementById("count");
+    let active = "All";
+    const ytThumb = u => { const m = (u||"").match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/); return m ? `https://ytimg.com{m[1]}/hqdefault.jpg` : null; };
+    const media = (it, lbl) => { const t = ytThumb(it.youtubeUrl); return t ? `<img src="${t}" alt="${it.title}" loading="lazy"/>` : `<div class="fallback"><span>${lbl}</span><strong>AVINASHX</strong></div>`; };
+    if (skills.length) {
+      const l = skills[0];
+      spot.innerHTML = `<div class="spot"><div class="spot-media">${media(l,"LATEST DROP")}</div><div class="spot-body"><div><div class="meta"><span class="badge">LATEST DROP</span><span class="muted">${l.category} • ${l.version||"v1.0"} • ${l.size||"ZIP"}</span></div><h2>${l.title}</h2><p>${l.description}</p></div><div class="acts"><a href="${l.zipUrl}" class="btn btn-p" target="_blank" rel="noopener">Download ZIP ↓</a><a href="${l.youtubeUrl}" class="btn btn-g" target="_blank" rel="noopener">Watch Video ↗</a></div></div></div>`;
+    }
+    ["All", ...new Set(skills.map(s => s.category))].forEach(c => {
+      const b = document.createElement("button");
+      b.className = "fbtn" + (c === "All" ? " active" : "");
+      b.textContent = c;
+      b.onclick = () => { active = c; document.querySelectorAll(".fbtn").forEach(x => x.classList.remove("active")); b.classList.add("active"); render(); };
+      filters.appendChild(b);
+    });
+    function render() {
+      const q = search.value.toLowerCase();
+      const f = skills.filter(i => (active === "All" || i.category === active) && (i.title + i.description + i.category).toLowerCase().includes(q));
+      count.textContent = `${String(f.length).padStart(2,'0')} ITEMS`;
+      list.innerHTML = f.length ? f.map((i, idx) => `<article class="row"><div class="thumb">${media(i,"#"+String(idx+1).padStart(2,'0'))}</div><div><div class="meta"><span class="cat">${i.category}</span><span class="muted">${i.version||"v1.0"} • ${i.size||"ZIP"}</span></div><h2 class="rtitle">${i.title}</h2><p class="rdesc">${i.description}</p></div><div class="acts"><a href="${i.zipUrl}" class="btn btn-p" target="_blank" rel="noopener">Download ZIP ↓</a><a href="${i.youtubeUrl}" class="btn btn-g" target="_blank" rel="noopener">Watch Video ↗</a></div></article>`).join("") : `<div class="empty">NO MATCHING RESOURCES FOUND.</div>`;
+    }
+    search.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
