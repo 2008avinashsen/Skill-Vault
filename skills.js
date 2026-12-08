@@ -1,16 +1,20 @@
 window.SKILLS = [
   {
-    title: "Motion Graphics Starter Pack",
+    title: "Paper Cutout Explainer Pack",
     category: "Editing",
-    description: "Clean vector presets, transitions, and sound effects from my latest video.",
+    version: "v1.0",
+    size: "ZIP",
+    description: "Complete paper cutout explainer assets, textures, and project files ready to use.",
     youtubeUrl: "https://youtube.com",
     zipUrl: "https://github.com"
   },
   {
-    title: "Retention Script System",
-    category: "Writing",
-    description: "My exact hook templates and pacing structure to keep viewers watching.",
+    title: "Motion Graphics Starter Pack",
+    category: "Editing",
+    version: "v1.0",
+    size: "ZIP",
+    description: "Clean vector presets, transitions, and sound effects from my latest video.",
     youtubeUrl: "https://youtube.com",
-    zipUrl: "https://github.com/2008avinashsen/Skill-Vault/releases/download/1/paper-cutout-explainer.zip"
+    zipUrl: "https://github.com"
   }
 ];
