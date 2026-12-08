@@ -11,6 +11,6 @@ window.SKILLS = [
     category: "Writing",
     description: "My exact hook templates and pacing structure to keep viewers watching.",
     youtubeUrl: "https://youtube.com",
-    zipUrl: "https://github.com"
+    zipUrl: "https://github.com/2008avinashsen/Skill-Vault/releases/download/1/paper-cutout-explainer.zip"
   }
 ];
