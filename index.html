@@ -1,101 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AVINASHX // Skill Vault</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%23e11d24'/%3E%3C/svg%3E" />
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    :root { --bg:#070707; --s:#0e0e0e; --s2:#141414; --line:#202020; --text:#ededed; --muted:#808080; --red:#e11d24; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.5; min-height:100vh; }
-    .wrap { max-width:1100px; margin:0 auto; padding:0 1.25rem; }
-    nav { border-bottom:1px solid var(--line); padding:1.1rem 0; position:sticky; top:0; background:rgba(7,7,7,0.95); z-index:50; }
-    .nav-in { display:flex; justify-content:space-between; align-items:center; }
-    .logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem; text-transform:uppercase; display:flex; align-items:center; gap:.5rem; color:var(--text); text-decoration:none; }
-    .dot { width:9px; height:9px; background:var(--red); display:inline-block; }
-    .nav-btn { font-family:'IBM Plex Mono',monospace; font-size:.74rem; color:var(--text); text-decoration:none; text-transform:uppercase; border-bottom:1px solid var(--red); padding-bottom:2px; }
-    .hero { padding:3rem 0 2.2rem; border-bottom:1px solid var(--line); }
-    .label { font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--red); text-transform:uppercase; letter-spacing:.12em; margin-bottom:.75rem; }
-    .hero h1 { font-family:'Syne',sans-serif; font-size:clamp(2rem,5.5vw,3.8rem); font-weight:800; line-height:.98; letter-spacing:-.04em; text-transform:uppercase; margin-bottom:.85rem; }
-    .hero p { color:var(--muted); font-size:.96rem; max-width:520px; }
-    .spot { margin-top:2rem; border:1px solid var(--line); background:var(--s); display:grid; grid-template-columns:1.1fr 1fr; }
-    .spot-media { background:var(--s2); aspect-ratio:16/9; border-right:1px solid var(--line); overflow:hidden; }
-    .spot-media img, .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
-    .fallback { width:100%; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:1rem; background:linear-gradient(135deg,#121212,#090909); font-family:'IBM Plex Mono',monospace; }
-    .fallback span { font-size:.68rem; color:var(--red); }
-    .fallback strong { font-family:'Syne',sans-serif; font-size:1.25rem; color:#2b2b2b; }
-    .spot-body { padding:1.75rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.25rem; }
-    .meta { display:flex; gap:.65rem; flex-wrap:wrap; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:.7rem; text-transform:uppercase; }
-    .badge { background:var(--red); color:#fff; padding:.2rem .5rem; }
-    .cat { color:var(--red); }
-    .muted { color:var(--muted); }
-    .spot-body h2 { font-family:'Syne',sans-serif; font-size:1.55rem; margin:.5rem 0 .4rem; }
-    .spot-body p { color:var(--muted); font-size:.9rem; }
-    .controls { display:grid; grid-template-columns:1fr auto; gap:1rem; padding:1.75rem 0 1.2rem; border-bottom:1px solid var(--line); align-items:center; }
-    .search { width:100%; background:transparent; border:none; border-bottom:1px solid var(--line); color:var(--text); font-family:'IBM Plex Mono',monospace; font-size:.88rem; padding:.55rem 0; outline:none; }
-    .search:focus { border-bottom-color:var(--red); }
-    .filters { display:flex; flex-wrap:wrap; gap:.4rem; }
-    .fbtn { font-family:'IBM Plex Mono',monospace; font-size:.72rem; text-transform:uppercase; background:transparent; color:var(--muted); border:1px solid var(--line); padding:.42rem .75rem; cursor:pointer; }
-    .fbtn.active { background:var(--red); color:#fff; border-color:var(--red); }
-    .row { display:grid; grid-template-columns:150px 1fr auto; gap:1.4rem; padding:1.4rem 0; border-bottom:1px solid var(--line); align-items:center; }
-    .thumb { width:150px; aspect-ratio:16/9; border:1px solid var(--line); background:var(--s2); overflow:hidden; }
-    .rtitle { font-family:'Syne',sans-serif; font-size:1.2rem; margin:.25rem 0; }
-    .rdesc { color:var(--muted); font-size:.88rem; max-width:520px; }
-    .acts { display:flex; gap:.5rem; flex-wrap:wrap; }
-    .btn { font-family:'IBM Plex Mono',monospace; font-size:.74rem; text-transform:uppercase; text-decoration:none; padding:.68rem 1rem; white-space:nowrap; }
-    .btn-p { background:var(--text); color:var(--bg); font-weight:500; }
-    .btn-p:hover { background:var(--red); color:#fff; }
-    .btn-g { border:1px solid var(--line); color:var(--text); }
-    .btn-g:hover { border-color:var(--text); }
-    .empty { padding:3.5rem 0; font-family:'IBM Plex Mono',monospace; color:var(--muted); font-size:.85rem; }
-    footer { padding:2.2rem 0 3rem; display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:.74rem; color:var(--muted); text-transform:uppercase; }
-    @media (max-width:780px) { .spot,.controls,.row { grid-template-columns:1fr; } .spot-media { border-right:none; border-bottom:1px solid var(--line); } .thumb { width:100%; max-width:280px; } }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AVINASHX // Skill Vault</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%23e11d24'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#070707;--s:#0e0e0e;--s2:#141414;--s3:#1b1b1b;--line:#222;--line2:#353535;--text:#f0f0f0;--muted:#8a8a8a;--red:#e11d24;--red2:#ff2a32;--green:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);background-image:radial-gradient(circle at 85% 0%,rgba(225,29,36,.08),transparent 40%),linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:100% 100%,44px 44px,44px 44px;color:var(--text);font-family:'Inter',sans-serif;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+nav{border-bottom:1px solid var(--line);padding:1rem 0;position:sticky;top:0;background:rgba(7,7,7,.9);backdrop-filter:blur(12px);z-index:50}
+.nav-in{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.12rem;text-transform:uppercase;display:inline-flex;align-items:center;gap:.55rem;color:var(--text);background:none;border:none;cursor:pointer}
+.dot{width:9px;height:9px;background:var(--red);box-shadow:0 0 12px rgba(225,29,36,.7)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.pill{display:inline-flex;align-items:center;gap:.4rem;font:500 .67rem 'IBM Plex Mono',monospace;color:var(--muted);text-transform:uppercase;border:1px solid var(--line);background:var(--s);padding:.28rem .6rem}
+.pdot{width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.pill.live .pdot{background:var(--green);box-shadow:0 0 8px rgba(34,197,94,.7)}
+.nav-btn{font:500 .74rem 'IBM Plex Mono',monospace;color:var(--text);text-decoration:none;text-transform:uppercase;border-bottom:1px solid var(--red);padding-bottom:3px}
+.nav-btn:hover{color:var(--red2)}
+.hero{padding:3.2rem 0 2.3rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.label{font:500 .72rem 'IBM Plex Mono',monospace;color:var(--red);text-transform:uppercase;letter-spacing:.14em;margin-bottom:.8rem;display:inline-flex;align-items:center;gap:.5rem}
+.label::before{content:"";width:18px;height:1px;background:var(--red)}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.1rem,5.2vw,3.8rem);font-weight:800;line-height:.96;letter-spacing:-.04em;text-transform:uppercase;margin-bottom:.9rem}
+.hero p{color:var(--muted);font-size:.96rem;max-width:520px}
+.metrics{display:flex;gap:1.5rem;font-family:'IBM Plex Mono',monospace;border:1px solid var(--line);background:var(--s);padding:.9rem 1.25rem}
+.m-val{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;display:block;line-height:1.1}
+.m-lbl{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.spot-wrap{padding-top:2rem}
+.spot{border:1px solid var(--line);background:var(--s);display:grid;grid-template-columns:1.12fr 1fr}
+.spot-media{background:var(--s2);aspect-ratio:16/9;border-right:1px solid var(--line);overflow:hidden}
+.spot-media img,.thumb img,.m-media img{width:100%;height:100%;object-fit:cover;display:block}
+.fb{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem;background:radial-gradient(circle at 100% 0%,rgba(225,29,36,.16),transparent 55%),linear-gradient(135deg,#151515,#0a0a0a);font-family:'IBM Plex Mono',monospace}
+.fb-top{display:flex;justify-content:space-between;font-size:.68rem;color:var(--red);text-transform:uppercase;letter-spacing:.1em}
+.fb strong{font-family:'Syne',sans-serif;font-size:clamp(1.05rem,2vw,1.45rem);color:#2f2f2f;text-transform:uppercase}
+.spot-body{padding:1.8rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem}
+.meta{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;font:.69rem 'IBM Plex Mono',monospace;text-transform:uppercase}
+.badge{background:var(--red);color:#fff;padding:.2rem .52rem;font-weight:600}
+.bnew{background:rgba(225,29,36,.14);color:var(--red2);border:1px solid rgba(225,29,36,.45);padding:.14rem .45rem;font-weight:600;font-size:.64rem}
+.cat{color:var(--red);font-weight:500}
+.muted{color:var(--muted)}
+.spot-body h2{font-family:'Syne',sans-serif;font-size:clamp(1.35rem,2.2vw,1.7rem);line-height:1.15;margin:.55rem 0 .45rem}
+.spot-body p,.rdesc{color:var(--muted);font-size:.9rem}
+.tools{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+.chip{font:.64rem 'IBM Plex Mono',monospace;text-transform:uppercase;color:#bdbdbd;background:var(--s2);border:1px solid var(--line);padding:.18rem .48rem}
+.controls{display:grid;grid-template-columns:1fr auto auto;gap:1rem;padding:2rem 0 1.2rem;border-bottom:1px solid var(--line);align-items:center}
+.search{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--text);font:.86rem 'IBM Plex Mono',monospace;padding:.6rem 0;outline:none}
+.search:focus{border-bottom-color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem}
+.fbtn,.sort{font:.72rem 'IBM Plex Mono',monospace;text-transform:uppercase;background:var(--s);color:var(--muted);border:1px solid var(--line);padding:.45rem .8rem;cursor:pointer}
+.fbtn.active{background:var(--red);color:#fff;border-color:var(--red)}
+.sort{color:var(--text)}
+.row{display:grid;grid-template-columns:168px 1fr auto;gap:1.5rem;padding:1.45rem 0;border-bottom:1px solid var(--line);align-items:center}
+.thumb{width:168px;aspect-ratio:16/9;border:1px solid var(--line);background:var(--s2);overflow:hidden}
+.rtitle{background:none;border:none;color:var(--text);font:700 1.22rem 'Syne',sans-serif;margin:.3rem 0;text-align:left;cursor:pointer;padding:0}
+.rtitle:hover{color:var(--red2)}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{font:500 .72rem 'IBM Plex Mono',monospace;text-transform:uppercase;text-decoration:none;padding:.68rem 1rem;white-space:nowrap;display:inline-flex;align-items:center;cursor:pointer;border:1px solid transparent}
+.btn-p{background:var(--text);color:var(--bg)}
+.btn-p:hover{background:var(--red);color:#fff}
+.btn-g{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-g:hover{border-color:var(--text);background:var(--s2)}
+.empty{padding:3.5rem 1rem;text-align:center;font:.85rem 'IBM Plex Mono',monospace;color:var(--muted)}
+.mb{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:1.25rem;z-index:100}
+.mb.open{display:flex}
+.modal{width:100%;max-width:560px;max-height:90vh;overflow-y:auto;background:var(--s);border:1px solid var(--line2)}
+.m-head{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.4rem;border-bottom:1px solid var(--line);font:.72rem 'IBM Plex Mono',monospace;color:var(--muted)}
+.m-close{background:none;border:1px solid var(--line);color:var(--text);font:.75rem 'IBM Plex Mono',monospace;padding:.25rem .55rem;cursor:pointer}
+.m-media{aspect-ratio:16/9;background:var(--s2);border-bottom:1px solid var(--line);overflow:hidden}
+.m-body{padding:1.4rem}
+.m-body h3{font-family:'Syne',sans-serif;font-size:1.4rem;margin:.45rem 0 .6rem}
+.m-body p{color:var(--muted);font-size:.92rem;margin-bottom:1rem}
+.ibox{border:1px solid var(--line);background:var(--s2);padding:.9rem 1rem;margin:1rem 0 1.2rem}
+.ititle{font:.68rem 'IBM Plex Mono',monospace;color:var(--red);text-transform:uppercase;margin-bottom:.45rem}
+.ilist{padding-left:1.1rem;color:#ccc;font-size:.85rem}
+.toast{position:fixed;right:1.25rem;bottom:1.25rem;background:var(--s3);border:1px solid var(--red);color:var(--text);font:.74rem 'IBM Plex Mono',monospace;text-transform:uppercase;padding:.7rem 1rem;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+footer{padding:2.2rem 0 3rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font:.74rem 'IBM Plex Mono',monospace;color:var(--muted);text-transform:uppercase}
+@media(max-width:820px){.spot,.controls,.row{grid-template-columns:1fr}.spot-media{border-right:none;border-bottom:1px solid var(--line)}.thumb{width:100%;max-width:320px}.pill{display:none}}
+</style>
 </head>
 <body>
-  <nav><div class="wrap nav-in"><a href="#" class="logo"><span class="dot"></span> AVINASHX</a><a href="https://youtube.com" target="_blank" rel="noopener" class="nav-btn">YouTube Channel ↗</a></div></nav>
-  <main class="wrap">
-    <section class="hero">
-      <div class="label">AVINASHX // FREE RESOURCE VAULT</div>
-      <h1>SKILLS &amp; PROJECT ARCHIVE.</h1>
-      <p>Every downloadable ZIP, template, and workflow featured on my YouTube channel. Organized and free to use.</p>
-    </section>
-    <section id="spot"></section>
-    <section class="controls">
-      <input type="text" id="search" class="search" placeholder="SEARCH ARCHIVE..." />
-      <div class="filters" id="filters"></div>
-    </section>
-    <section id="list"></section>
-  </main>
-  <footer class="wrap"><span>© 2026 AVINASHX</span><span id="count">00 ITEMS</span></footer>
-  <script src="skills.js"></script>
-  <script>
-    const skills = window.SKILLS || [];
-    const list = document.getElementById("list"), spot = document.getElementById("spot"), search = document.getElementById("search"), filters = document.getElementById("filters"), count = document.getElementById("count");
-    let active = "All";
-    const ytThumb = u => { const m = (u||"").match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/); return m ? `https://ytimg.com{m[1]}/hqdefault.jpg` : null; };
-    const media = (it, lbl) => { const t = ytThumb(it.youtubeUrl); return t ? `<img src="${t}" alt="${it.title}" loading="lazy"/>` : `<div class="fallback"><span>${lbl}</span><strong>AVINASHX</strong></div>`; };
-    if (skills.length) {
-      const l = skills[0];
-      spot.innerHTML = `<div class="spot"><div class="spot-media">${media(l,"LATEST DROP")}</div><div class="spot-body"><div><div class="meta"><span class="badge">LATEST DROP</span><span class="muted">${l.category} • ${l.version||"v1.0"} • ${l.size||"ZIP"}</span></div><h2>${l.title}</h2><p>${l.description}</p></div><div class="acts"><a href="${l.zipUrl}" class="btn btn-p" target="_blank" rel="noopener">Download ZIP ↓</a><a href="${l.youtubeUrl}" class="btn btn-g" target="_blank" rel="noopener">Watch Video ↗</a></div></div></div>`;
-    }
-    ["All", ...new Set(skills.map(s => s.category))].forEach(c => {
-      const b = document.createElement("button");
-      b.className = "fbtn" + (c === "All" ? " active" : "");
-      b.textContent = c;
-      b.onclick = () => { active = c; document.querySelectorAll(".fbtn").forEach(x => x.classList.remove("active")); b.classList.add("active"); render(); };
-      filters.appendChild(b);
-    });
-    function render() {
-      const q = search.value.toLowerCase();
-      const f = skills.filter(i => (active === "All" || i.category === active) && (i.title + i.description + i.category).toLowerCase().includes(q));
-      count.textContent = `${String(f.length).padStart(2,'0')} ITEMS`;
-      list.innerHTML = f.length ? f.map((i, idx) => `<article class="row"><div class="thumb">${media(i,"#"+String(idx+1).padStart(2,'0'))}</div><div><div class="meta"><span class="cat">${i.category}</span><span class="muted">${i.version||"v1.0"} • ${i.size||"ZIP"}</span></div><h2 class="rtitle">${i.title}</h2><p class="rdesc">${i.description}</p></div><div class="acts"><a href="${i.zipUrl}" class="btn btn-p" target="_blank" rel="noopener">Download ZIP ↓</a><a href="${i.youtubeUrl}" class="btn btn-g" target="_blank" rel="noopener">Watch Video ↗</a></div></article>`).join("") : `<div class="empty">NO MATCHING RESOURCES FOUND.</div>`;
-    }
-    search.addEventListener("input", render);
-    render();
-  </script>
+<nav><div class="wrap nav-in"><button type="button" id="logoBtn" class="logo"><span class="dot"></span> AVINASHX</button><div class="nav-right"><span id="syncPill" class="pill"><span class="pdot"></span><span id="syncText">SYNCING...</span></span><a id="chLink" href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="nav-btn">YouTube Channel ↗</a></div></div></nav>
+<main class="wrap">
+<section class="hero"><div><div class="label">AVINASHX // FREE RESOURCE VAULT</div><h1>SKILLS &amp; PROJECT ARCHIVE.</h1><p>Every downloadable ZIP, template, and workflow featured on my YouTube channel. Organized and free to use.</p></div><div class="metrics"><div><span class="m-val" id="mTotal">00</span><span class="m-lbl">Packs</span></div><div><span class="m-val" id="mCats">00</span><span class="m-lbl">Categories</span></div><div><span class="m-val" id="mDl">FREE</span><span class="m-lbl" id="mDlLbl">License</span></div></div></section>
+<section class="spot-wrap" id="spot"></section>
+<section class="controls"><input type="text" id="search" class="search" placeholder="SEARCH ARCHIVE (PRESS /)..."/><div class="filters" id="filters"></div><select id="sort" class="sort"><option value="newest">Sort: Newest</option><option value="downloads">Sort: Most Downloaded</option><option value="az">Sort: A → Z</option></select></section>
+<section id="list"></section>
+</main>
+<footer class="wrap"><span>© 2026 AVINASHX // SKILL VAULT</span><span id="count">00 ITEMS</span></footer>
+<div class="mb" id="mb"><div class="modal"><div class="m-head"><span>RESOURCE DETAILS</span><button type="button" class="m-close" id="mClose">ESC ✕</button></div><div class="m-media" id="mMedia"></div><div class="m-body"><div class="meta" id="mTags"></div><h3 id="mTitle"></h3><p id="mDesc"></p><div class="tools" id="mTools"></div><div class="ibox" id="mIbox"><div class="ititle">Quick Install</div><ol class="ilist" id="mIlist"></ol></div><div class="acts" id="mActs"></div></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const VAULT_CONFIG={githubRepo:"2008avinashsen/Skill-Vault",youtubeChannelUrl:"https://youtube.com",newBadgeDays:14};
+const FALLBACK_SKILLS=[{id:"paper-cutout-explainer",title:"Paper Cutout Explainer Pack",category:"Editing",version:"v1",size:"25.2 MB ZIP",downloads:0,publishedAt:"2026-12-08T05:17:03Z",tools:["After Effects","Premiere","CapCut"],description:"Complete paper cutout explainer assets, textures, and project files ready to use.",installSteps:["Download and extract the ZIP archive.","Import assets into your editor bin."],youtubeUrl:"https://youtube.com",zipUrl:"https://github.com/2008avinashsen/Skill-Vault/releases/download/1/paper-cutout-explainer.zip"}];
+(function(){
+let skills=[...FALLBACK_SKILLS],cat="All",sortMode="newest",tTimer=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const slug=s=>String(s||"pack").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"")||"pack";
+const fmtBytes=b=>!b||isNaN(b)?"ZIP":b>=1048576?(b/1048576).toFixed(1)+" MB ZIP":Math.max(1,Math.round(b/1024))+" KB ZIP";
+const isNew=d=>{const t=Date.parse(d||"");return !isNaN(t)&&(Date.now()-t)/864e5<=VAULT_CONFIG.newBadgeDays&&Date.now()>=t};
+const ytThumb=u=>{const m=String(u||"").match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/);return m?`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`:null};
+const fb=(l,c)=>`<div class="fb"><div class="fb-top"><span>${esc(l)}</span><span class="muted">${esc(c||"PACK")}</span></div><strong>AVINASHX</strong></div>`;
+const media=(it,l)=>{const t=ytThumb(it.youtubeUrl);return t?`<img src="${esc(t)}" alt="${esc(it.title)}" loading="lazy" data-fl="${esc(l)}" data-fc="${esc(it.category||"PACK")}"/>`:fb(l,it.category)};
+const bindFb=r=>r.querySelectorAll("img[data-fl]").forEach(i=>i.addEventListener("error",()=>{if(i.parentElement)i.parentElement.innerHTML=fb(i.dataset.fl,i.dataset.fc)}));
+const toast=m=>{$("toast").textContent=m;$("toast").classList.add("show");clearTimeout(tTimer);tTimer=setTimeout(()=>$("toast").classList.remove("show"),2200)};
+const copyLink=id=>{const url=location.href.split("#")[0]+"#"+id;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>toast("LINK COPIED"),()=>fbCopy(url))}else fbCopy(url)};
+const fbCopy=t=>{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("LINK COPIED")}catch(e){}document.body.removeChild(a)};
+const bindCopy=r=>r.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>copyLink(b.dataset.copy)));
+function openModal(it,setHash=true){
+  $("mMedia").innerHTML=media(it,it.version||"v1");bindFb($("mMedia"));
+  const dl=it.downloads>0?` • ${it.downloads} DLs`:"";
+  $("mTags").innerHTML=`${isNew(it.publishedAt)?'<span class="bnew">NEW</span>':""}<span class="cat">${esc(it.category)}</span><span class="muted">${esc(it.version)} • ${esc(it.size)}${esc(dl)}</span>`;
+  $("mTitle").textContent=it.title;$("mDesc").textContent=it.description;
+  $("mTools").innerHTML=(it.tools||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join("");
+  $("mIlist").innerHTML=(it.installSteps||["Download and extract the ZIP."]).map(s=>`<li>${esc(s)}</li>`).join("");
+  $("mActs").innerHTML=`<a href="${esc(it.zipUrl)}" class="btn btn-p" target="_blank" rel="noopener noreferrer">Download ZIP ↓</a><a href="${esc(it.youtubeUrl)}" class="btn btn-g" target="_blank" rel="noopener noreferrer">Watch Video ↗</a><button type="button" class="btn btn-g" data-copy="${esc(it.id)}">Copy Link</button>`;
+  bindCopy($("mActs"));$("mb").classList.add("open");
+  if(setHash)try{history.replaceState(null,"","#"+it.id)}catch(e){}
+}
+function closeModal(){$("mb").classList.remove("open");if(location.hash)try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+function render(){
+  const cats=["All",...new Set(skills.map(s=>s.category).filter(Boolean))];
+  if(!cats.includes(cat))cat="All";
+  $("mTotal").textContent=String(skills.length).padStart(2,"0");
+  $("mCats").textContent=String(Math.max(0,cats.length-1)).padStart(2,"0");
+  const tDl=skills.reduce((a,b)=>a+(Number(b.downloads)||0),0);
+  $("mDl").textContent=tDl>0?String(tDl):"FREE";$("mDlLbl").textContent=tDl>0?"Downloads":"License";
+  if(skills.length){
+    const l=skills[0],dl=l.downloads>0?` • ${l.downloads} DLs`:"";
+    $("spot").innerHTML=`<div class="spot"><div class="spot-media">${media(l,"LATEST DROP")}</div><div class="spot-body"><div><div class="meta"><span class="badge">LATEST DROP</span>${isNew(l.publishedAt)?'<span class="bnew">NEW</span>':""}<span class="muted">${esc(l.category)} • ${esc(l.version)} • ${esc(l.size)}${esc(dl)}</span></div><h2>${esc(l.title)}</h2><p>${esc(l.description)}</p>${(l.tools||[]).length?`<div class="tools">${l.tools.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`:""}</div><div class="acts"><a href="${esc(l.zipUrl)}" class="btn btn-p" target="_blank" rel="noopener noreferrer">Download ZIP ↓</a><a href="${esc(l.youtubeUrl)}" class="btn btn-g" target="_blank" rel="noopener noreferrer">Watch Video ↗</a><button type="button" class="btn btn-g" data-copy="${esc(l.id)}">Copy Link</button></div></div></div>`;
+    bindFb($("spot"));bindCopy($("spot"));
+  }
+  $("filters").innerHTML="";
+  cats.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="fbtn"+(c===cat?" active":"");const n=c==="All"?skills.length:skills.filter(s=>s.category===c).length;b.textContent=`${c} (${n})`;b.addEventListener("click",()=>{cat=c;render()});$("filters").appendChild(b)});
+  const q=$("search").value.trim().toLowerCase();
+  let f=skills.filter(i=>(cat==="All"||i.category===cat)&&`${i.title} ${i.description} ${i.category} ${(i.tools||[]).join(" ")}`.toLowerCase().includes(q));
+  if(sortMode==="az")f=[...f].sort((a,b)=>a.title.localeCompare(b.title));
+  else if(sortMode==="downloads")f=[...f].sort((a,b)=>(b.downloads||0)-(a.downloads||0));
+  $("count").textContent=`${String(f.length).padStart(2,"0")} ${f.length===1?"ITEM":"ITEMS"}`;
+  $("list").innerHTML=f.length?f.map((i,idx)=>`<article class="row"><div class="thumb">${media(i,"#"+String(idx+1).padStart(2,"0"))}</div><div><div class="meta">${isNew(i.publishedAt)?'<span class="bnew">NEW</span>':""}<span class="cat">${esc(i.category)}</span><span class="muted">${esc(i.version)} • ${esc(i.size)}${i.downloads>0?` • ${i.downloads} DLs`:""}</span></div><button type="button" class="rtitle" data-open="${esc(i.id)}">${esc(i.title)}</button><p class="rdesc">${esc(i.description)}</p>${(i.tools||[]).length?`<div class="tools">${i.tools.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`:""}</div><div class="acts"><a href="${esc(i.zipUrl)}" class="btn btn-p" target="_blank" rel="noopener noreferrer">Download ZIP ↓</a><a href="${esc(i.youtubeUrl)}" class="btn btn-g" target="_blank" rel="noopener noreferrer">Watch Video ↗</a><button type="button" class="btn btn-g" data-copy="${esc(i.id)}">Link</button></div></article>`).join(""):`<div class="empty">NO MATCHING RESOURCES FOUND.</div>`;
+  bindFb($("list"));bindCopy($("list"));
+  $("list").querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{const it=skills.find(s=>s.id===b.dataset.open);if(it)openModal(it)}));
+}
+function parseReleases(arr){
+  return (arr||[]).filter(r=>!r.draft).map(r=>{
+    const b=String(r.body||""),catM=b.match(/^\s*category\s*:\s*(.+)$/im),ytM=b.match(/^\s*youtube\s*:\s*(https?:\/\/\S+)$/im),tM=b.match(/^\s*tools\s*:\s*(.+)$/im),iM=b.match(/^\s*install\s*:\s*(.+)$/im);
+    const desc=b.replace(/^\s*(category|youtube|tools|install)\s*:\s*.+$/gim,"").trim();
+    const assets=Array.isArray(r.assets)?r.assets:[],zip=assets.find(a=>/\.zip$/i.test(a.name||""))||assets[0]||null;
+    const niceZip=zip?String(zip.name||"").replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase()).trim():"";
+    const title=(r.name&&r.name.trim())||niceZip||r.tag_name||"Untitled Pack";
+    const ver=r.tag_name?(/^\d/.test(r.tag_name)?"v"+r.tag_name:r.tag_name):"v1.0";
+    return{id:slug(title),title,category:catM?catM[1].trim():"Resources",version:ver,size:zip?fmtBytes(zip.size):"ZIP",downloads:zip?Number(zip.download_count||0):0,publishedAt:r.published_at||r.created_at||"",tools:tM?tM[1].split(",").map(x=>x.trim()).filter(Boolean):[],installSteps:iM?iM[1].split("|").map(x=>x.trim()).filter(Boolean):["Download and extract the ZIP archive.","Import the files into your project."],description:desc||"Downloadable ZIP pack from AVINASHX GitHub Releases.",youtubeUrl:ytM?ytM[1].trim():VAULT_CONFIG.youtubeChannelUrl,zipUrl:zip?zip.browser_download_url:r.html_url};
+  });
+}
+function checkHash(){const h=location.hash.replace(/^#/,"").trim();if(!h)return;const it=skills.find(s=>s.id===h);if(it)openModal(it,false)}
+$("chLink").href=VAULT_CONFIG.youtubeChannelUrl;
+$("search").addEventListener("input",render);
+$("sort").addEventListener("change",e=>{sortMode=e.target.value;render()});
+$("logoBtn").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+$("mClose").addEventListener("click",closeModal);
+$("mb").addEventListener("click",e=>{if(e.target===$("mb"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();else if(e.key==="/"&&document.activeElement!==$("search")){e.preventDefault();$("search").focus()}});
+window.addEventListener("hashchange",checkHash);
+render();checkHash();
+fetch(`https://api.github.com/repos/${VAULT_CONFIG.githubRepo}/releases?per_page=50`,{headers:{Accept:"application/vnd.github+json"}})
+  .then(r=>r.ok?r.json():Promise.reject(r.status))
+  .then(d=>{const p=parseReleases(d);if(p.length){skills=p;$("syncPill").classList.add("live");$("syncText").textContent="LIVE GITHUB SYNC";render();checkHash()}else{$("syncText").textContent="LOCAL CATALOG"}})
+  .catch(()=>{$("syncText").textContent="LOCAL CATALOG"});
+})();
+</script>
 </body>
 </html>
